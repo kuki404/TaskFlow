@@ -72,7 +72,7 @@ stages:
           - script: dotnet build TaskFlow.slnx -c Release --no-restore
             displayName: "Build (Release, warnings as errors)"
 
-          - script: dotnet test TaskFlow.slnx -c Release --no-build --logger "console;verbosity=normal"
+          - script: dotnet test --solution TaskFlow.slnx -c Release --no-build
             displayName: "Test"
             env:
               Sql__Password: $(MSSQL_SA_PASSWORD)
